@@ -96,6 +96,7 @@
    ============================================================ */
 const CONFIG = {
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxTP0awSJ6Lwz_650BGPNLdbES_F4Z5JKA5ob3yq9DT-mnd8l5_clTKvXOdakDFiIII/exec",
+  SHEET: "엄마는CEO",
   SOURCE: "엄마는CEO",
   STORAGE_KEY: "mom-ceo-item-survey-v1"
 };
@@ -166,7 +167,7 @@ function render(){
 function coverHTML(){
   const hasDraft = Object.keys(state.answers).length > 0;
   return `
-    <span class="eyebrow">엄마는 CEO</span>
+    <span class="eyebrow">디어블리 · 엄마는 CEO</span>
     <h1>나에게 딱 맞는 아이템 탐색을 시작합니다.</h1>
     <p class="lead">'나'에 대해 탐색하고,<br>어떤 방향으로 수익화를 할지 정리하는 시간을 가져봅니다.</p>
     ${hasDraft ? `<div class="resume">작성하던 답변이 이 기기에 저장되어 있어요. 이어서 작성하거나 처음부터 다시 시작할 수 있어요.</div>` : ""}
@@ -309,6 +310,7 @@ async function submit(){
 
   const a = state.answers;
   const payload = {
+    sheet: CONFIG.SHEET,
     source: CONFIG.SOURCE,
     website: a.website || "",
     answers: Object.fromEntries(["name","age","phone", ...QUESTIONS.map(q => q.id)].map(k => [k, (a[k] || "").trim()]))

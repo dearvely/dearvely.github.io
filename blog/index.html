@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>블로그 강의 사전 설문 - 디어블리</title>
+<title>블로그 수익화 사전 설문 - 디어블리</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
@@ -108,8 +108,8 @@
    ============================================================ */
 const CONFIG = {
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxTP0awSJ6Lwz_650BGPNLdbES_F4Z5JKA5ob3yq9DT-mnd8l5_clTKvXOdakDFiIII/exec",
-  SHEET: "블로그 강의",             // 응답이 쌓일 시트 탭 이름
-  SOURCE: "블로그 강의",
+  SHEET: "블로그 수익화",             // 응답이 쌓일 시트 탭 이름
+  SOURCE: "블로그 수익화",
   STORAGE_KEY: "dearvely-blog-survey-v1"
 };
 
@@ -192,7 +192,7 @@ function render(){
 function coverHTML(){
   const hasDraft = Object.keys(state.answers).length > 0;
   return `
-    <span class="eyebrow">디어블리 · 8주 블로그 강의</span>
+    <span class="eyebrow">디어블리 · 블로그 수익화</span>
     <h1>블로그 강의 시작 전,<br>지금의 나를 알려주세요.</h1>
     <p class="lead">지금 블로그 상황과 관심사, 목표를 알려주시면<br>수업을 내 상황에 맞게 준비하는 데 활용할게요.</p>
     ${hasDraft ? `<div class="resume">작성하던 답변이 이 기기에 저장되어 있어요. 이어서 작성하거나 처음부터 다시 시작할 수 있어요.</div>` : ""}
